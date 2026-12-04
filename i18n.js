@@ -7,11 +7,11 @@ const STORAGE_KEY = 'echo-lang';
 
 export const translations = {
   uz: {
-    'meta.title': 'Og‘abek Avazov — UI/UX Dizayner & Full-Stack Dasturchi | Toshkent',
-    'meta.description': 'Toshkentlik UI/UX dizayner va full-stack dasturchi. Landing, portfolio, startap mahsulotlari — ZONIC FIT, Yurist AI. Dizayndan deploygacha.',
-    'meta.ogTitle': 'Og‘abek Avazov — UI/UX Dizayner & Full-Stack Dasturchi',
-    'meta.ogDescription': 'Toshkentlik UI/UX dizayner va full-stack dasturchi. Landing, portfolio, startap mahsulotlari — ZONIC FIT, Yurist AI.',
-    'meta.keywords': 'Og‘abek Avazov, Avazov Ogabek, UI/UX dizayner, full-stack dasturchi, Toshkent, landing page, portfolio sayt, Yurist AI, ZONIC FIT, avazov-dev.uz',
+    'meta.title': 'Og‘abek Avazov — Full-Stack Dasturchi & UI/UX Dizayner | Toshkent',
+    'meta.description': 'Toshkentlik full-stack dasturchi va UI/UX dizayner. Landing, portfolio, startap mahsulotlari — ZONIC FIT, Yurist AI. Dizayndan deploygacha.',
+    'meta.ogTitle': 'Og‘abek Avazov — Full-Stack Dasturchi & UI/UX Dizayner',
+    'meta.ogDescription': 'Toshkentlik full-stack dasturchi va UI/UX dizayner. Landing, portfolio, startap mahsulotlari — ZONIC FIT, Yurist AI.',
+    'meta.keywords': 'Og‘abek Avazov, Avazov Ogabek, full-stack dasturchi, UI/UX dizayner, Toshkent, landing page, portfolio sayt, Yurist AI, ZONIC FIT, avazov-dev.uz',
     'meta.ogLocale': 'uz_UZ',
 
     'brand.wordmark': 'AVAZOV',
@@ -28,7 +28,7 @@ export const translations = {
     'nav.services': 'XIZMATLAR',
     'nav.contact': 'ALOQA',
 
-    'mobile.role': 'Mustaqil Dizayner & Dasturchi',
+    'mobile.role': 'Mustaqil Dasturchi & Dizayner',
 
     'hero.designer': 'DIZAYNER EST.2000',
     'hero.pitch': 'OLAMOMDAN AJRALIB TURADIGAN SAYTLARNI MEN BILAN YARATISHGA TAYYORMISIZ?',
@@ -40,13 +40,13 @@ export const translations = {
     'hero.scrollAbout': 'Men haqimda bo‘limiga o‘tish',
     'hero.contactLabel': 'Men bilan bog‘lanish',
     'hero.contactAria': 'Men bilan bog‘lanish sahifasini ochish',
-    'hero.roleLine': 'UI/UX dizayner & full-stack · Toshkent',
+    'hero.roleLine': 'Full-stack dasturchi & UI/UX dizayner · Toshkent',
     'hero.ctaPrimary': 'Bog‘lanish',
 
     'about.headline': 'LANDING VA PORTFOLIO SAYTLARNI TEZ, CHIROYLI VA CONVERSION’GA YO‘NALTIRIB QURAMAN',
     'about.based': 'O‘ZBEKISTON · TOSHKENT',
     'about.discipline': 'YO‘NALISH & MAHORAT',
-    'about.stack': 'UI/UX • VEB DIZAYN • FULL-STACK • LANDING • WEBFLOW',
+    'about.stack': 'FULL-STACK • UI/UX • VEB DIZAYN • LANDING • WEBFLOW',
     'about.summary': 'FULL-STACK DASTURCHI VA UI/UX DIZAYNER SIFATIDA STARTAP, BIZNES VA PERSONAL BRAND UCHUN TO‘LIQ RAQAMLI MAHSULOT YARATAMAN — DIZAYNDAN DEPLOYGACHA. AI AGENTLAR BILAN TEZ ITERATSIYA, ANIQ MUHANDISLIK VA O‘LCHANADIGAN NATIJA.',
     'about.cta': 'BOG‘LANISH',
     'about.services': 'XIZMATLAR',
@@ -365,11 +365,11 @@ export const translations = {
   },
 
   en: {
-    'meta.title': 'Og‘abek Avazov — UI/UX Designer & Full-Stack Developer | Tashkent',
-    'meta.description': 'UI/UX designer and full-stack developer in Tashkent. Landings, portfolios, startups — ZONIC FIT, Yurist AI. From design to deploy.',
-    'meta.ogTitle': 'Og‘abek Avazov — UI/UX Designer & Full-Stack Developer',
-    'meta.ogDescription': 'UI/UX designer and full-stack developer in Tashkent. Landings, portfolios, startups — ZONIC FIT, Yurist AI.',
-    'meta.keywords': 'Og‘abek Avazov, Avazov Ogabek, UI/UX designer, full-stack developer, Tashkent, landing page, portfolio website, Yurist AI, ZONIC FIT, avazov-dev.uz',
+    'meta.title': 'Og‘abek Avazov — Full-Stack Developer & UI/UX Designer | Tashkent',
+    'meta.description': 'Full-stack developer and UI/UX designer in Tashkent. Landings, portfolios, startups — ZONIC FIT, Yurist AI. From design to deploy.',
+    'meta.ogTitle': 'Og‘abek Avazov — Full-Stack Developer & UI/UX Designer',
+    'meta.ogDescription': 'Full-stack developer and UI/UX designer in Tashkent. Landings, portfolios, startups — ZONIC FIT, Yurist AI.',
+    'meta.keywords': 'Og‘abek Avazov, Avazov Ogabek, full-stack developer, UI/UX designer, Tashkent, landing page, portfolio website, Yurist AI, ZONIC FIT, avazov-dev.uz',
     'meta.ogLocale': 'en_US',
 
     'brand.wordmark': 'AVAZOV',
@@ -386,7 +386,7 @@ export const translations = {
     'nav.services': 'SERVICES',
     'nav.contact': 'CONTACT',
 
-    'mobile.role': 'Freelance Designer & Developer',
+    'mobile.role': 'Freelance Developer & Designer',
 
     'hero.designer': 'DESIGNER EST.2000',
     'hero.pitch': 'READY TO BUILD STAND-OUT WEBSITES WITH ME?',
@@ -398,13 +398,13 @@ export const translations = {
     'hero.scrollAbout': 'Scroll to About Section',
     'hero.contactLabel': 'Get in touch',
     'hero.contactAria': 'Open contact page',
-    'hero.roleLine': 'UI/UX designer & full-stack · Tashkent',
+    'hero.roleLine': 'Full-stack developer & UI/UX designer · Tashkent',
     'hero.ctaPrimary': 'Contact',
 
     'about.headline': 'I BUILD LANDING AND PORTFOLIO SITES FAST, BEAUTIFUL, AND CONVERSION-FOCUSED',
     'about.based': 'UZBEKISTAN · TASHKENT',
     'about.discipline': 'DISCIPLINE & CRAFT',
-    'about.stack': 'UI/UX • WEB DESIGN • FULL-STACK • LANDING • WEBFLOW',
+    'about.stack': 'FULL-STACK • UI/UX • WEB DESIGN • LANDING • WEBFLOW',
     'about.summary': 'AS A FULL-STACK DEVELOPER AND UI/UX DESIGNER I BUILD COMPLETE DIGITAL PRODUCTS FOR STARTUPS, BUSINESSES, AND PERSONAL BRANDS — FROM DESIGN TO DEPLOY. FAST ITERATION WITH AI AGENTS, SOLID ENGINEERING, AND MEASURABLE RESULTS.',
     'about.cta': 'GET IN TOUCH',
     'about.services': 'SERVICES',
@@ -723,11 +723,11 @@ export const translations = {
   },
 
   ru: {
-    'meta.title': 'Огабек Авазов — UI/UX дизайнер и Full-Stack разработчик | Ташкент',
-    'meta.description': 'UI/UX дизайнер и full-stack разработчик в Ташкенте. Лендинги, портфолио, стартапы — ZONIC FIT, Yurist AI. От дизайна до деплоя.',
-    'meta.ogTitle': 'Огабек Авазов — UI/UX дизайнер и Full-Stack разработчик',
-    'meta.ogDescription': 'UI/UX дизайнер и full-stack разработчик в Ташкенте. Лендинги, портфолио, стартапы — ZONIC FIT, Yurist AI.',
-    'meta.keywords': 'Огабек Авазов, Avazov Ogabek, UI/UX дизайнер, full-stack разработчик, Ташкент, лендинг, портфолио сайт, Yurist AI, ZONIC FIT, avazov-dev.uz',
+    'meta.title': 'Огабек Авазов — Full-Stack разработчик и UI/UX дизайнер | Ташкент',
+    'meta.description': 'Full-stack разработчик и UI/UX дизайнер в Ташкенте. Лендинги, портфолио, стартапы — ZONIC FIT, Yurist AI. От дизайна до деплоя.',
+    'meta.ogTitle': 'Огабек Авазов — Full-Stack разработчик и UI/UX дизайнер',
+    'meta.ogDescription': 'Full-stack разработчик и UI/UX дизайнер в Ташкенте. Лендинги, портфолио, стартапы — ZONIC FIT, Yurist AI.',
+    'meta.keywords': 'Огабек Авазов, Avazov Ogabek, full-stack разработчик, UI/UX дизайнер, Ташкент, лендинг, портфолио сайт, Yurist AI, ZONIC FIT, avazov-dev.uz',
     'meta.ogLocale': 'ru_RU',
 
     'brand.wordmark': 'AVAZOV',
@@ -756,13 +756,13 @@ export const translations = {
     'hero.scrollAbout': 'Перейти к разделу Обо мне',
     'hero.contactLabel': 'Связаться со мной',
     'hero.contactAria': 'Открыть страницу связи',
-    'hero.roleLine': 'UI/UX дизайнер & full-stack · Ташкент',
+    'hero.roleLine': 'Full-stack разработчик & UI/UX дизайнер · Ташкент',
     'hero.ctaPrimary': 'Связаться',
 
     'about.headline': 'ДЕЛАЮ ЛЕНДИНГИ И ПОРТФОЛИО БЫСТРО, КРАСИВО И С ФОКУСОМ НА КОНВЕРСИЮ',
     'about.based': 'УЗБЕКИСТАН · ТАШКЕНТ',
     'about.discipline': 'ДИСЦИПЛИНА И МАСТЕРСТВО',
-    'about.stack': 'UI/UX • ВЕБ-ДИЗАЙН • FULL-STACK • LANDING • WEBFLOW',
+    'about.stack': 'FULL-STACK • UI/UX • ВЕБ-ДИЗАЙН • LANDING • WEBFLOW',
     'about.summary': 'КАК FULL-STACK РАЗРАБОТЧИК И UI/UX ДИЗАЙНЕР СОЗДАЮ ПОЛНЫЕ ЦИФРОВЫЕ ПРОДУКТЫ ДЛЯ СТАРТАПОВ, БИЗНЕСА И PERSONAL BRAND — ОТ ДИЗАЙНА ДО DEPLOY. БЫСТРЫЕ ИТЕРАЦИИ С AI-АГЕНТАМИ, ТОЧНАЯ ИНЖЕНЕРИЯ И ИЗМЕРИМЫЙ РЕЗУЛЬТАТ.',
     'about.cta': 'СВЯЗАТЬСЯ',
     'about.services': 'УСЛУГИ',
