@@ -654,6 +654,26 @@
     @media (min-width: 1024px) {
       .talk-shell { padding: 0; }
     }
+    /* About → Centers: layered diagonal slant divider */
+    #about {
+      overflow: visible;
+    }
+    .about-slant {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 20;
+      line-height: 0;
+      pointer-events: none;
+      background: #fff;
+    }
+    .about-slant svg {
+      display: block;
+      width: 100%;
+      height: clamp(80px, 14vw, 180px);
+    }
+
     /* Soft wave edge into the light section above */
     .talk-wave {
       display: block;
