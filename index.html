@@ -114,7 +114,7 @@
   <link rel="preload" as="image" href="assets/hero_portrait.webp?v=2" type="image/webp" fetchpriority="high">
   <link rel="stylesheet" href="assets/css/fonts.css?v=seo3">
   <link rel="stylesheet" href="assets/css/tailwind.css?v=seo2">
-  <link rel="stylesheet" href="assets/css/site.css?v=seo2">
+  <link rel="stylesheet" href="assets/css/site.css?v=stack3">
 
   <!-- Below-fold section CSS: non-blocking -->
   <link rel="stylesheet" href="FlexCarousel.css" media="print" onload="this.media='all'">
@@ -817,6 +817,17 @@
       </div>
 
       <div id="projects-bento" class="w-full"></div>
+    </section>
+
+    <!-- Stack / Tools — monochrome logo loop -->
+    <section
+      class="stack-loop"
+      data-purpose="stack-loop"
+      id="stack"
+      aria-label="Stack and tools"
+      data-i18n-aria="stack.aria"
+    >
+      <div id="stack-loop" class="stack-loop__mount"></div>
     </section>
 
     <!-- Mening Startuplarim — Case Strip -->
@@ -1710,6 +1721,23 @@
     }
   </script>
 
+  <!-- Stack loop -->
+  <script type="module">
+    import { initStackLoop } from './stack-loop.js?v=3';
+
+    function startStackLoop() {
+      const mount = document.getElementById('stack-loop');
+      if (!mount) return;
+      window.stackLoopInstance = initStackLoop(mount);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', startStackLoop);
+    } else {
+      startStackLoop();
+    }
+  </script>
+
   <!-- Landing Case Strip -->
   <script type="module">
     import { initLandingCaseStrip } from './landing-case-strip.js?v=travelUz1';
@@ -1731,7 +1759,7 @@
     }
   </script>
   <script type="module">
-    import { initI18n } from './i18n.js?v=seo2';
+    import { initI18n } from './i18n.js?v=stack1';
     import { initSiteCursor } from './site-cursor.js';
     import { initBackToTop } from './back-to-top.js?v=btt2';
     initI18n();

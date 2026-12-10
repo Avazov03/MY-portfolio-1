@@ -480,9 +480,121 @@
       z-index: 1;
     }
     #projects-bento,
-    #landing-case-strip {
+    #landing-case-strip,
+    .stack-loop {
       position: relative;
       z-index: 1;
+    }
+
+    /* Stack / Tools — black strip + icon marquee */
+    .stack-loop {
+      padding: 20px 0 8px;
+    }
+    .stack-loop__mount {
+      width: 100%;
+    }
+    .stack-loop__band {
+      background: #0d0d0d;
+      color: #f5f5f5;
+      padding: 34px 0;
+      overflow: clip;
+      display: flex;
+      align-items: center;
+      min-height: 112px;
+    }
+    .stack-loop__viewport {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+    }
+    .stack-loop__track {
+      display: flex;
+      align-items: center;
+      width: max-content;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      gap: 0;
+      animation: stackLoopScroll 40s linear infinite;
+      will-change: transform;
+    }
+    .stack-loop__track.is-paused {
+      animation-play-state: paused;
+    }
+    .stack-loop__track.is-static {
+      width: 100%;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding-left: 24px;
+      padding-right: 24px;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 18px 20px;
+      animation: none;
+    }
+    .stack-loop__item {
+      display: inline-flex;
+      align-items: center;
+      gap: 36px;
+      padding: 0 36px 0 0;
+      flex: 0 0 auto;
+    }
+    .stack-loop__brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .stack-loop__icon {
+      width: 44px;
+      height: 44px;
+      display: block;
+      flex: 0 0 auto;
+      opacity: 0.92;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .stack-loop__name {
+      font-size: clamp(16px, 1.9vw, 22px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      line-height: 1;
+      white-space: nowrap;
+      color: #f5f5f5;
+      opacity: 0.82;
+      transition: opacity 0.2s ease;
+    }
+    .stack-loop__viewport:hover .stack-loop__icon,
+    .stack-loop__viewport:hover .stack-loop__name {
+      opacity: 0.4;
+    }
+    .stack-loop__viewport:hover .stack-loop__item:hover .stack-loop__icon {
+      opacity: 1;
+      transform: scale(1.06);
+    }
+    .stack-loop__viewport:hover .stack-loop__item:hover .stack-loop__name {
+      opacity: 1;
+    }
+    .stack-loop__dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 999px;
+      background: #525252;
+      flex: 0 0 auto;
+    }
+    @keyframes stackLoopScroll {
+      from { transform: translate3d(0, 0, 0); }
+      to { transform: translate3d(-50%, 0, 0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .stack-loop__track {
+        animation: none;
+      }
+      .stack-loop__viewport {
+        mask-image: none;
+        -webkit-mask-image: none;
+      }
     }
 
     /* Landing — Case strip + Split Arrive reveal */
