@@ -32,6 +32,19 @@ export const PROJECTS = [
     featured: true
   },
   {
+    id: 'tdyuStartupHub',
+    title: 'TDYU Startup Hub',
+    subtitle: 'Startap ekotizimining yagona elektron platformasi',
+    tag: 'Web',
+    year: '2026',
+    description:
+      'Toshkent davlat yuridik universiteti (TDYU) uchun talaba startaplari, LegalTech inkubatsiya, investorlar, tadbirlar va admin moderatsiyasi — yagona elektron platforma. Full-stack dasturlash va UI/UX; dizayndan production deploygacha. Live: tsulinno.uz.',
+    src: 'assets/projects/tdyu-startup-hub.jpg',
+    link: 'https://tsulinno.uz',
+    tools: ['React', 'Vite', 'TypeScript', 'Express', 'Tailwind'],
+    featured: true
+  },
+  {
     id: 'eResearcher',
     title: 'E-Researcher 2.0',
     subtitle: 'Ilmiy jarayonlar platformasi',
