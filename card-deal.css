@@ -148,6 +148,9 @@
 }
 
 .cd-card {
+  --sh: 0;
+  --edge-r: 0;
+  --edge-l: 0;
   position: absolute;
   top: 0;
   left: 0;
@@ -324,17 +327,17 @@
 
 .cd-shade--all {
   background: var(--shade);
-  opacity: var(--sh);
+  opacity: var(--sh, 0);
 }
 
 .cd-shade--right {
   background: linear-gradient(270deg, var(--shade), transparent 45%);
-  opacity: var(--edge-r);
+  opacity: var(--edge-r, 0);
 }
 
 .cd-shade--left {
   background: linear-gradient(90deg, var(--shade), transparent 45%);
-  opacity: var(--edge-l);
+  opacity: var(--edge-l, 0);
 }
 
 .cd-sr {

@@ -347,6 +347,9 @@ export function initCardDeal(section, options = {}) {
           el.children[1].style.visibility = "visible";
           el.style.pointerEvents = "auto";
           el.style.willChange = "auto";
+          el.style.setProperty("--sh", "0");
+          el.style.setProperty("--edge-r", "0");
+          el.style.setProperty("--edge-l", "0");
           releaseStrips(el);
           el.dataset.shown = "1";
           el.dataset.settled = "1";
