@@ -7,10 +7,65 @@ let SEG = 24;
 let HALF = SEG / 2;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const smooth = (t) => t * t * (3 - 2 * t);
+const imageState = new Map();
+const imageWait = new Map();
 
-function faceMarkup(card) {
+function cssUrl(src) {
+  return String(src).replace(/\\/g, "\\\\").replace(/"/g, '\\"');
+}
+
+function applyFaceState(src) {
+  const state = imageState.get(src);
+  document.querySelectorAll(`.cd-face[data-src="${CSS.escape(src)}"]`).forEach((face) => {
+    face.classList.toggle("is-ready", state === "ready");
+    face.classList.toggle("is-failed", state === "failed");
+  });
+}
+
+function preloadImage(src, priority = "low") {
+  if (!src) return Promise.resolve(false);
+  if (imageWait.has(src)) return imageWait.get(src);
+
+  imageState.set(src, "loading");
+  const task = new Promise((resolve) => {
+    const img = new Image();
+    img.decoding = "async";
+    img.fetchPriority = priority;
+    const finish = (ok) => {
+      imageState.set(src, ok ? "ready" : "failed");
+      applyFaceState(src);
+      resolve(ok);
+    };
+    img.onload = () => {
+      if (typeof img.decode === "function") {
+        img.decode().then(() => finish(true)).catch(() => finish(img.naturalWidth > 0));
+      } else finish(img.naturalWidth > 0);
+    };
+    img.onerror = () => finish(false);
+    img.src = src;
+  });
+  imageWait.set(src, task);
+  return task;
+}
+
+function faceClass(src, painted) {
+  const state = imageState.get(src);
+  return [
+    "cd-face",
+    painted ? "cd-face--paint" : "",
+    state === "ready" ? "is-ready" : "",
+    state === "failed" ? "is-failed" : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+}
+
+function faceMarkup(card, withImage) {
+  const image = withImage
+    ? `<img class="cd-face__img" src="${card.src}" alt="${card.title}" decoding="async" draggable="false">`
+    : "";
   return `
-    <img class="cd-face__img" src="${card.src}" alt="${card.title}">
+    ${image}
     <span class="cd-face__veil"></span>
     <span class="cd-face__meta">
       <span class="cd-face__copy">
@@ -22,15 +77,41 @@ function faceMarkup(card) {
   `;
 }
 
-function buildFace(card) {
+function buildFace(card, withImage = true) {
   const stack = document.createElement("div");
   stack.className = "cd-face-stack";
   stack.innerHTML = `
-    <div class="cd-face">${faceMarkup(card)}</div>
+    <div class="${faceClass(card.src, !withImage)}" data-src="${card.src}">${faceMarkup(card, withImage)}</div>
     <span class="cd-shade cd-shade--all"></span>
     <span class="cd-shade cd-shade--right"></span>
     <span class="cd-shade cd-shade--left"></span>
   `;
+  const face = stack.querySelector(".cd-face");
+  if (!withImage) face.style.backgroundImage = `url("${cssUrl(card.src)}")`;
+
+  const img = face.querySelector(".cd-face__img");
+  if (img) {
+    const markReady = () => {
+      if (!img.naturalWidth) return;
+      imageState.set(card.src, "ready");
+      applyFaceState(card.src);
+    };
+    img.addEventListener("load", () => {
+      if (typeof img.decode === "function") img.decode().then(markReady).catch(markReady);
+      else markReady();
+    });
+    img.addEventListener("error", () => {
+      imageState.set(card.src, "failed");
+      applyFaceState(card.src);
+    });
+    if (img.complete) {
+      if (img.naturalWidth) markReady();
+      else {
+        imageState.set(card.src, "failed");
+        applyFaceState(card.src);
+      }
+    }
+  }
   return stack;
 }
 
@@ -61,7 +142,7 @@ function createStrip(card, side, k) {
   slice.style.width = `${SEG * 100}%`;
   slice.style.borderRadius = "var(--radius)";
   slice.style.clipPath = `inset(0 ${pct(b)} 0 ${pct(a)})`;
-  slice.appendChild(buildFace(card));
+  slice.appendChild(buildFace(card, false));
   strip.appendChild(slice);
 
   if (k + 1 < HALF) {
@@ -142,6 +223,7 @@ export function initCardDeal(section, options = {}) {
   if (!pane || !origin) return null;
 
   mountCards(origin, cards, onSelect);
+  cards.forEach((card) => preloadImage(card.src, "low"));
   if (sr) {
     sr.replaceChildren(
       ...cards.map((card) => {
