@@ -650,7 +650,7 @@
       padding: 0;
       font-family: 'Plus Jakarta Sans', sans-serif;
       position: relative;
-      overflow: visible;
+      overflow: hidden;
     }
     @media (min-width: 1024px) {
       .talk-shell { padding: 0; }
@@ -674,21 +674,19 @@
       width: 100%;
       height: clamp(80px, 14vw, 180px);
     }
-
-    /* Soft wave edge into the light section above */
-    .talk-wave {
-      display: block;
-      width: 100%;
-      line-height: 0;
-      pointer-events: none;
-      position: relative;
-      z-index: 4;
-      margin: 0;
+    .talk-particles {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: auto;
     }
-    .talk-wave svg {
+    .talk-particles canvas {
       display: block;
-      width: 100%;
-      height: clamp(72px, 12vw, 160px);
+      width: 100% !important;
+      height: 100% !important;
+    }
+    .talk-shell--particles .talk-stage {
+      z-index: 2;
     }
     .talk-stage {
       position: relative;
@@ -698,33 +696,33 @@
       overflow: hidden;
       color: var(--talk-ink);
       background: transparent;
-      padding: 1.5rem 1.5rem 0;
+      padding: 3.5rem 1.5rem 3.5rem;
       display: flex;
       flex-direction: column;
     }
     @media (min-width: 768px) {
-      .talk-stage { padding: 2.5rem 3.5rem 0; }
+      .talk-stage { padding: 4.5rem 3.5rem 4rem; }
     }
     @media (min-width: 1024px) {
       .talk-stage {
-        min-height: 740px;
-        padding-bottom: 0;
+        min-height: min(86vh, 780px);
+        justify-content: center;
       }
     }
     .talk-inner {
       position: relative;
       z-index: 2;
-      order: 1;
       width: 100%;
     }
     @media (min-width: 1024px) {
       .talk-inner {
-        order: 0;
-        padding-left: 440px;
-        min-height: 740px;
         display: flex;
         align-items: center;
+        min-height: 0;
       }
+    }
+    .talk-shell--particles .talk-portrait {
+      display: none;
     }
     .talk-stroke {
       -webkit-text-stroke: 1.5px rgb(255 255 255 / 0.1);
@@ -813,15 +811,13 @@
       position: relative;
       z-index: 2;
       min-width: 0;
-      order: 1;
-      padding-bottom: 1.25rem;
+      padding-bottom: 0.5rem;
     }
     @media (min-width: 1024px) {
       .talk-copy {
-        order: 0;
-        padding-top: 1rem;
-        padding-bottom: 2.5rem;
-        max-width: 36rem;
+        padding-top: 0;
+        padding-bottom: 0;
+        max-width: 40rem;
       }
     }
 

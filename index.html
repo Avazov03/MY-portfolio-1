@@ -114,7 +114,7 @@
   <link rel="preload" as="image" href="assets/hero_portrait.webp?v=2" type="image/webp" fetchpriority="high">
   <link rel="stylesheet" href="assets/css/fonts.css?v=seo3">
   <link rel="stylesheet" href="assets/css/tailwind.css?v=seo2">
-  <link rel="stylesheet" href="assets/css/site.css?v=deal5">
+  <link rel="stylesheet" href="assets/css/site.css?v=talkp1">
   <link rel="stylesheet" href="card-deal.css?v=deal7">
 
   <!-- Below-fold section CSS: non-blocking -->
@@ -870,13 +870,9 @@
   </div>
   <!-- END: Selected Works + Startups -->
 
-  <!-- BEGIN: Keling, gaplashamiz (Talk) -->
-  <section class="talk-shell" data-purpose="talk-section" id="talk">
-    <div class="talk-wave" aria-hidden="true">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" preserveAspectRatio="none" focusable="false">
-        <path d="M1000 0H0v52C62.5 28 125 4 250 4c250 0 250 96 500 96 125 0 187.5-24 250-48V0Z" fill="#FAFAFA"></path>
-      </svg>
-    </div>
+  <!-- BEGIN: Keling, gaplashamiz (Talk) — Particle Field -->
+  <section class="talk-shell talk-shell--particles" data-purpose="talk-section" id="talk">
+    <div class="talk-particles" id="talk-particles" aria-hidden="true"></div>
     <div class="talk-stage">
       <span class="talk-deco" aria-hidden="true"></span>
 
@@ -885,14 +881,6 @@
         aria-hidden="true"
         data-i18n="talk.watermark"
       >SALOM</span>
-
-      <div class="talk-portrait">
-        <div class="talk-portrait__glow" aria-hidden="true"></div>
-        <picture>
-          <source type="image/webp" srcset="assets/avazov-talk.webp?v=1">
-          <img src="assets/avazov-talk.png?v=5" alt="Avazov Ogabek" width="384" height="512" loading="lazy" decoding="async" />
-        </picture>
-      </div>
 
       <div class="talk-inner">
         <div class="talk-copy max-w-2xl">
@@ -1879,5 +1867,6 @@
   </script>
   <script type="module" src="./scroll-expand-media.js?v=mobile-cta1"></script>
   <script type="module" src="./experience-section.js?v=expWork1"></script>
+  <script type="module" src="./talk-particles.js?v=1"></script>
 </body>
 </html>
