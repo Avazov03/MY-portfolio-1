@@ -377,19 +377,27 @@ export function initProjectsBento(container, options = {}) {
   if (!container) return null;
   const source = options.items || PROJECTS;
   const onSelect = options.onSelect || null;
+  const measureOnly = options.measureOnly === true;
 
   const render = () => {
     container.innerHTML = '';
-    container.className =
+    const layoutClass =
       'projects-bento grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-3 md:gap-4 auto-rows-[140px] md:auto-rows-[170px]';
+    const layoutNames = new Set(layoutClass.split(' '));
+    const kept = [...container.classList].filter((name) => !layoutNames.has(name));
+    container.className = [layoutClass, ...kept].join(' ');
 
     source.forEach((raw, i) => {
       const p = localizeProject(raw);
       const a = document.createElement('button');
       a.type = 'button';
       a.className = `projects-bento-tile ${spanForIndex(i)} relative rounded-2xl md:rounded-3xl border border-neutral-200 bg-neutral-100 overflow-hidden text-left group`;
-      a.dataset.reveal = 'mask-curtain';
-      a.innerHTML = `
+      if (measureOnly) {
+        a.tabIndex = -1;
+        a.setAttribute('aria-hidden', 'true');
+      } else {
+        a.dataset.reveal = 'mask-curtain';
+        a.innerHTML = `
       <div class="bento-motion">
         <img src="${p.src}" alt="${p.title}" class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.04]" loading="${i < 4 ? 'eager' : 'lazy'}">
         <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent"></div>
@@ -402,19 +410,20 @@ export function initProjectsBento(container, options = {}) {
         </div>
       </div>
     `;
-      a.querySelectorAll('[data-store-btn]').forEach((btn) => {
-        btn.addEventListener('click', (e) => e.stopPropagation());
-      });
-      a.addEventListener('click', () => {
-        const localized = localizeProject(raw);
-        if (onSelect) onSelect(i, localized);
-        else if (window.openProjectModal) window.openProjectModal(localized);
-        else if (localized.link && localized.link.startsWith('http')) window.open(localized.link, '_blank');
-      });
+        a.querySelectorAll('[data-store-btn]').forEach((btn) => {
+          btn.addEventListener('click', (e) => e.stopPropagation());
+        });
+        a.addEventListener('click', () => {
+          const localized = localizeProject(raw);
+          if (onSelect) onSelect(i, localized);
+          else if (window.openProjectModal) window.openProjectModal(localized);
+          else if (localized.link && localized.link.startsWith('http')) window.open(localized.link, '_blank');
+        });
+      }
       container.appendChild(a);
     });
 
-    bindMaskCurtainReveal(container);
+    if (!measureOnly) bindMaskCurtainReveal(container);
   };
 
   render();

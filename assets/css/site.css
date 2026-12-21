@@ -440,7 +440,8 @@
     .works-sticky-shell {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
-      overflow: clip;
+      overflow-x: clip;
+      overflow-y: visible;
     }
     .works-watermark,
     .works-sticky-content {

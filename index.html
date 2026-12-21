@@ -114,7 +114,8 @@
   <link rel="preload" as="image" href="assets/hero_portrait.webp?v=2" type="image/webp" fetchpriority="high">
   <link rel="stylesheet" href="assets/css/fonts.css?v=seo3">
   <link rel="stylesheet" href="assets/css/tailwind.css?v=seo2">
-  <link rel="stylesheet" href="assets/css/site.css?v=about-slant1">
+  <link rel="stylesheet" href="assets/css/site.css?v=deal5">
+  <link rel="stylesheet" href="card-deal.css?v=deal5">
 
   <!-- Below-fold section CSS: non-blocking -->
   <link rel="stylesheet" href="FlexCarousel.css" media="print" onload="this.media='all'">
@@ -814,21 +815,28 @@
     </div>
 
     <div class="works-sticky-content">
-    <!-- Selected Works — Bento Archive -->
-    <section class="max-w-[1400px] mx-auto px-6 md:px-14 py-16" data-purpose="featured-projects" id="projects">
-      <div class="relative z-10 mb-8 md:mb-10 flex flex-col md:flex-row md:items-end justify-between gap-4">
-        <div>
-          <p class="text-[11px] font-bold tracking-widest uppercase text-neutral-500 mb-2" data-i18n="projects.eyebrow">LOYIHALAR</p>
-          <h2 class="text-3xl md:text-5xl lg:text-6xl font-black uppercase tracking-tight text-neutral-900 leading-[0.9]">
-            <span data-i18n="projects.title">SELECTED WORKS</span>
-          </h2>
+    <!-- Selected Works — Bento Archive + Card Deal scroll -->
+    <section class="cd-stage" data-purpose="featured-projects" id="projects" data-deal>
+      <div class="cd-panel" data-panel>
+        <div class="cd-works">
+          <div class="max-w-[1400px] mx-auto px-6 md:px-14 pt-16">
+            <div class="cd-works-head relative z-10 mb-8 md:mb-10 flex flex-col md:flex-row md:items-end justify-between gap-4">
+              <div>
+                <p class="text-[11px] font-bold tracking-widest uppercase text-neutral-500 mb-2" data-i18n="projects.eyebrow">LOYIHALAR</p>
+                <h2 class="text-3xl md:text-5xl lg:text-6xl font-black uppercase tracking-tight text-neutral-900 leading-[0.9]">
+                  <span data-i18n="projects.title">SELECTED WORKS</span>
+                </h2>
+              </div>
+              <p class="text-xs md:text-sm text-neutral-500 max-w-sm leading-relaxed" data-i18n="projects.subtitle">
+                Tanlangan web, landing va client loyihalar. Katta plitkalar — asosiy case’lar.
+              </p>
+            </div>
+            <div id="projects-bento" class="cd-measure w-full" aria-hidden="true"></div>
+          </div>
         </div>
-        <p class="text-xs md:text-sm text-neutral-500 max-w-sm leading-relaxed" data-i18n="projects.subtitle">
-          Tanlangan web, landing va client loyihalar. Katta plitkalar — asosiy case’lar.
-        </p>
+        <div class="cd-origin" data-origin aria-hidden="true"></div>
+        <ul class="cd-sr" data-sr></ul>
       </div>
-
-      <div id="projects-bento" class="w-full"></div>
     </section>
 
     <!-- Stack / Tools — monochrome logo loop -->
@@ -1717,17 +1725,85 @@
     }
   </script>
 
-  <!-- Selected Works Bento -->
+  <!-- Selected Works Bento + Card Deal -->
   <script type="module">
-    import { initProjectsBento } from './projects-bento.js?v=tsulInno1';
+    import { PROJECTS, initProjectsBento, localizeProject } from './projects-bento.js?v=deal3';
+    import { initCardDeal } from './card-deal.js?v=deal2';
+
+    const PLAY_STORE_SVG = `
+      <svg viewBox="0 0 24 24" class="w-4 h-4" aria-hidden="true">
+        <path fill="#EA4335" d="M3.6 2.1 13.8 12 3.6 21.9c-.4-.2-.6-.6-.6-1V3.1c0-.4.2-.8.6-1z"/>
+        <path fill="#FBBC04" d="m3.6 21.9 10.2-9.9 3.4 3.3-11.2 6.5c-.8.5-1.7-.2-2.4-.9z"/>
+        <path fill="#4285F4" d="M20.3 10.3 17.2 8.5l-3.4 3.5 3.4 3.3 3.1-1.8c1-.6 1-2.1 0-2.7z"/>
+        <path fill="#34A853" d="M3.6 2.1c.7-.7 1.6-1.4 2.4-.9L17.2 8.5l-3.4 3.5L3.6 2.1z"/>
+      </svg>`;
+    const APP_STORE_SVG = `
+      <svg viewBox="0 0 24 24" class="w-4 h-4" aria-hidden="true">
+        <path fill="#000000" d="M16.7 12.6c0-2.1 1.7-3.1 1.8-3.2-1-1.4-2.5-1.6-3-1.7-1.3-.1-2.5.8-3.1.8-.7 0-1.7-.7-2.8-.7-1.4 0-2.8.9-3.5 2.2-1.5 2.6-.4 6.4 1.1 8.5.7 1 1.6 2.2 2.7 2.1 1.1 0 1.5-.7 2.8-.7s1.6.7 2.8.7c1.2 0 1.9-1 2.6-2 .8-1.2 1.1-2.3 1.1-2.4-.1 0-2.2-.8-2.2-3.6z"/>
+        <path fill="#000000" d="M14.4 6.5c.6-.7 1-1.7.9-2.7-.9.0-2 .6-2.6 1.3-.6.6-1.1 1.7-1 2.6 1 .1 2-.5 2.7-1.2z"/>
+      </svg>`;
+
+    function storeLinks(project) {
+      if (!project.playStore && !project.appStore) return { stores: '', storeView: '' };
+      const play = project.playStore
+        ? `<a href="${project.playStore}" target="_blank" rel="noopener noreferrer" data-store-btn class="cd-face__store" aria-label="Google Play">${PLAY_STORE_SVG}</a>`
+        : '';
+      const apple = project.appStore
+        ? `<a href="${project.appStore}" target="_blank" rel="noopener noreferrer" data-store-btn class="cd-face__store" aria-label="App Store">${APP_STORE_SVG}</a>`
+        : '';
+      const viewPlay = project.playStore ? `<span class="cd-face__store">${PLAY_STORE_SVG}</span>` : '';
+      const viewApple = project.appStore ? `<span class="cd-face__store">${APP_STORE_SVG}</span>` : '';
+      return {
+        stores: `${play}${apple}`,
+        storeView: `<span class="cd-face__stores">${viewPlay}${viewApple}</span>`
+      };
+    }
+
+    function buildDealCards() {
+      return PROJECTS.map((raw, index) => {
+        const project = localizeProject(raw);
+        const stores = storeLinks(raw);
+        return {
+          title: project.title,
+          kicker: `${String(index + 1).padStart(2, '0')} · ${String(project.tag).toUpperCase()}`,
+          src: project.src,
+          href: project.link || project.playStore || '',
+          stores: stores.stores,
+          storeView: stores.storeView,
+          label: `${project.title}: ${project.subtitle}`,
+          project
+        };
+      });
+    }
 
     function startProjectsBento() {
+      const section = document.getElementById('projects');
       const container = document.getElementById('projects-bento');
-      if (!container) return;
-      window.projectsBentoInstance = initProjectsBento(container, {
-        onSelect: (_index, item) => {
-          if (window.openProjectModal) window.openProjectModal(item);
-        }
+      if (!section || !container) return;
+
+      let deal = null;
+      const mountDeal = () => {
+        if (deal) deal.destroy();
+        deal = initCardDeal(section, {
+          cards: buildDealCards(),
+          measure: '#projects-bento',
+          radius: 24,
+          length: 4.2,
+          curl: 100,
+          segments: 8,
+          onSelect: (_index, card) => {
+            if (window.openProjectModal) window.openProjectModal(card.project);
+          }
+        });
+        window.projectsDealInstance = deal;
+      };
+
+      window.projectsBentoInstance = initProjectsBento(container, { measureOnly: true });
+      container.inert = true;
+      container.setAttribute('aria-hidden', 'true');
+      mountDeal();
+      window.addEventListener('echo:langchange', () => {
+        requestAnimationFrame(mountDeal);
       });
     }
 
